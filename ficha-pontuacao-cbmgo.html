@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha de Pontuação de Praças — CBMGO</title>
+<style>
+  :root{
+    --brasa: #8a1f11;
+    --brasa-dark: #5e130a;
+    --ouro: #b98a2e;
+    --carvao: #24262b;
+    --carvao-soft: #3d4048;
+    --papel: #f6f4ef;
+    --papel-card: #ffffff;
+    --linha: #ddd7c9;
+    --verde: #2f6b3f;
+    --vermelho: #a3271b;
+    --sombra: 0 1px 2px rgba(0,0,0,.06), 0 6px 20px rgba(36,38,43,.06);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--papel);
+    color:var(--carvao);
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    line-height:1.45;
+  }
+  header.top{
+    background: linear-gradient(120deg, var(--brasa-dark), var(--brasa) 60%);
+    color:#fdf6ec;
+    padding: 22px clamp(16px,4vw,48px);
+    display:flex;
+    align-items:center;
+    gap:16px;
+    border-bottom:4px solid var(--ouro);
+  }
+  header.top .brasao{
+    width:46px;height:46px;border-radius:50%;
+    background:#fdf6ec;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--brasa-dark);font-weight:800;font-size:18px;
+    flex:none;
+    box-shadow: var(--sombra);
+  }
+  header.top h1{
+    font-size: clamp(18px, 2.4vw, 24px);
+    margin:0;
+    font-weight:700;
+    letter-spacing:.2px;
+  }
+  header.top p{
+    margin:2px 0 0;
+    font-size:13px;
+    opacity:.88;
+  }
+  main{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px clamp(14px,3vw,32px) 80px;
+  }
+  .card{
+    background:var(--papel-card);
+    border:1px solid var(--linha);
+    border-radius:10px;
+    box-shadow:var(--sombra);
+    margin-bottom:20px;
+    overflow:hidden;
+  }
+  .card > .card-head{
+    background: #fbf9f4;
+    border-bottom:1px solid var(--linha);
+    padding:14px 20px;
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .card-head .num{
+    font-weight:800;
+    color:var(--brasa);
+    font-size:14px;
+    background: #f1e2d8;
+    border-radius:6px;
+    padding:2px 8px;
+  }
+  .card-head h2{
+    font-size:15.5px;
+    margin:0;
+    font-weight:700;
+    color:var(--carvao);
+  }
+  .card-head .legal{
+    margin-left:auto;
+    font-size:11.5px;
+    color:#8a8574;
+    font-style:italic;
+    white-space:nowrap;
+  }
+  .card-body{padding:16px 20px 20px;}
+  .row{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:14px;
+    margin-bottom:12px;
+  }
+  .row.cols-3{grid-template-columns: 1fr 1fr 1fr;}
+  .row.cols-4{grid-template-columns: 1.4fr .8fr .8fr auto;}
+  @media (max-width:640px){
+    .row, .row.cols-3, .row.cols-4{grid-template-columns:1fr;}
+  }
+  label{
+    display:block;
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--carvao-soft);
+    margin-bottom:4px;
+  }
+  input[type=text], input[type=number], input[type=date], select{
+    width:100%;
+    padding:8px 10px;
+    border:1px solid #cfc9b8;
+    border-radius:7px;
+    font-size:14px;
+    background:#fffefb;
+    color:var(--carvao);
+  }
+  input:focus, select:focus{
+    outline:2px solid var(--ouro);
+    outline-offset:1px;
+    border-color:var(--ouro);
+  }
+  .item-line{
+    display:grid;
+    grid-template-columns: 2fr 1fr 90px auto;
+    gap:10px;
+    align-items:end;
+    padding:8px 0;
+    border-bottom:1px dashed var(--linha);
+  }
+  .item-line:last-of-type{border-bottom:none;}
+  @media (max-width:640px){ .item-line{grid-template-columns:1fr 1fr;} }
+  .pts-badge{
+    align-self:center;
+    justify-self:end;
+    font-variant-numeric: tabular-nums;
+    font-weight:700;
+    color:var(--verde);
+    font-size:13.5px;
+    background:#eaf3ec;
+    padding:5px 9px;
+    border-radius:6px;
+    min-width:64px;
+    text-align:center;
+  }
+  .pts-badge.neg{color:var(--vermelho); background:#f7eae8;}
+  button.mini{
+    background:#fff;
+    border:1px solid #cfc9b8;
+    color:var(--carvao-soft);
+    border-radius:6px;
+    padding:6px 10px;
+    font-size:12.5px;
+    cursor:pointer;
+  }
+  button.mini:hover{border-color:var(--brasa); color:var(--brasa);}
+  button.add-btn{
+    margin-top:10px;
+    background:#fdf6ec;
+    border:1px dashed var(--ouro);
+    color:var(--brasa-dark);
+    font-weight:700;
+    padding:8px 14px;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:13px;
+  }
+  button.add-btn:hover{background:#f6e9d3;}
+  .remove-btn{
+    background:none;border:none;color:#b0290f;cursor:pointer;font-size:18px;line-height:1;padding:4px;
+  }
+  .field-line{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:9px 0;
+    border-bottom:1px dashed var(--linha);
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .field-line:last-child{border-bottom:none;}
+  .field-line .desc{font-size:13.5px; color:var(--carvao); max-width:60%;}
+  .field-line .desc small{display:block;color:#918c7a;font-size:11.5px;margin-top:2px;}
+  .field-line .ctrl{display:flex;align-items:center;gap:10px;}
+  .field-line input[type=number]{width:80px;text-align:center;}
+
+  /* Totals panel */
+  #totais{
+    position:sticky;
+    bottom:0;
+    background:linear-gradient(180deg, rgba(246,244,239,0), var(--papel) 22%);
+    padding-top:14px;
+  }
+  .totais-card{
+    background: var(--carvao);
+    color:#f4efe4;
+    border-radius:12px;
+    padding:18px 22px;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+  @media (max-width:640px){.totais-card{grid-template-columns:1fr;}}
+  .totais-card .bloco .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#c9c2ad;}
+  .totais-card .bloco .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;}
+  .totais-card .bloco.final .v{color:var(--ouro); font-size:30px;}
+  .actions{
+    display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;
+  }
+  .actions button{
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    border:none;
+  }
+  .btn-primary{background:var(--brasa); color:#fff;}
+  .btn-primary:hover{background:var(--brasa-dark);}
+  .btn-ghost{background:#fff;border:1px solid #cfc9b8 !important;color:var(--carvao);}
+  .btn-ghost:hover{border-color:var(--carvao) !important;}
+  footer.note{
+    max-width:980px;margin:0 auto;padding:0 clamp(14px,3vw,32px) 40px;
+    font-size:11.5px;color:#918c7a;
+  }
+  .anos-chip{
+    display:inline-block;background:#eef0e6;color:var(--carvao-soft);
+    border-radius:6px;padding:3px 8px;font-size:12.5px;font-weight:700;margin-left:8px;
+  }
+
+  @media print{
+    header.top, .actions, .add-btn, .remove-btn, button.mini{display:none !important;}
+    body{background:#fff;}
+    main{padding:0; max-width:100%;}
+    .card{box-shadow:none; border:1px solid #999; break-inside:avoid;}
+    #totais{position:static; background:none;}
+    .totais-card{background:#fff; color:#000; border:2px solid #000;}
+    .totais-card .bloco.final .v{color:#000;}
+    input, select{border:none; background:none; padding:2px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brasao">CBM</div>
+  <div>
+    <h1>Ficha de Pontuação de Praças — CBMGO</h1>
+    <p>Cálculo do mérito para o Quadro de Acesso por Merecimento (QAM) — Lei nº 15.704/2006, art. 20-A e Anexo I</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- DADOS DA PRAÇA -->
+  <section class="card">
+    <div class="card-head"><span class="num">•</span><h2>Dados da praça</h2></div>
+    <div class="card-body">
+      <div class="row cols-3">
+        <div><label>Graduação atual</label><input type="text" id="graduacao" placeholder="Ex.: 3º Sargento"></div>
+        <div><label>RG</label><input type="text" id="rg" placeholder="0000" maxlength="4" pattern="\d{4}" inputmode="numeric"></div>
+        <div><label>Nome</label><input type="text" id="nome" placeholder="Nome completo"></div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Data de inclusão (serviço ativo)</label>
+          <input type="date" id="dataInclusao">
+        </div>
+        <div>
+          <label>Data de referência do cálculo</label>
+          <input type="date" id="dataReferencia">
+        </div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Tempo de efetivo serviço apurado
+          <small>Art. 20-A, X — 0,2 ponto por ano completo de efetivo serviço</small>
+        </div>
+        <div class="ctrl"><span id="anosServicoTexto">—</span><span class="pts-badge" id="ptsServico">0,0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURSOS DE CARREIRA -->
+  <section class="card">
+    <div class="card-head"><span class="num">1</span><h2>Notas dos cursos de carreira</h2><span class="legal">Art. 20-A, I</span></div>
+    <div class="card-body">
+      <p style="font-size:12.5px;color:#7a7566;margin-top:0;">CFP, EAC, EAS e CAS. Média de 9 a 10 = 2,0 pontos · média de 8 a 8,99 = 1,5 ponto · abaixo de 8 = 0.</p>
+      <div id="cursosCarreiraLista"></div>
+      <button class="add-btn" onclick="addCursoCarreira()">+ Adicionar curso de carreira</button>
+    </div>
+  </section>
+
+  <!-- CURSO SUPERIOR / PÓS -->
+  <section class="card">
+    <div class="card-head"><span class="num">2</span><h2>Curso superior e pós-graduação</h2><span class="legal">Art. 20-A, II e §2º</span></div>
+    <div class="card-body">
+      <p style="font-size:12.5px;color:#7a7566;margin-top:0;">3,0 pontos cada — apenas um curso superior e uma pós-graduação são contados, mesmo que a praça possua mais de um.</p>
+      <div class="field-line">
+        <div class="desc">Possui curso superior concluído</div>
+        <div class="ctrl">
+          <select id="cursoSuperior"><option value="0">Não</option><option value="1">Sim</option></select>
+          <span class="pts-badge" id="ptsCursoSuperior">0,0</span>
+        </div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Possui pós-graduação concluída</div>
+        <div class="ctrl">
+          <select id="posGraduacao"><option value="0">Não</option><option value="1">Sim</option></select>
+          <span class="pts-badge" id="ptsPosGraduacao">0,0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURSOS E ESTÁGIOS -->
+  <section class="card">
+    <div class="card-head"><span class="num">3</span><h2>Cursos e estágios de atualização profissional</h2><span class="legal">Art. 20-A, III</span></div>
+    <div class="card-body">
+      <p style="font-size:12.5px;color:#7a7566;margin-top:0;">0,2 ponto a cada 60 horas/aula, até o limite máximo de 3.000 horas (teto de 10,0 pontos). Não inclui os cursos já lançados no item 1 ou 2.</p>
+      <div class="field-line">
+        <div class="desc">Total de horas/aula acumuladas
+          <small>Valores acima de 3.000h não pontuam pontos adicionais</small>
+        </div>
+        <div class="ctrl">
+          <input type="number" id="horasAtualizacao" min="0" step="1" value="0">
+          <span class="pts-badge" id="ptsAtualizacao">0,0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELOGIOS -->
+  <section class="card">
+    <div class="card-head"><span class="num">4</span><h2>Elogios individuais</h2><span class="legal">Art. 20-A, IV e §1º</span></div>
+    <div class="card-body">
+      <p style="font-size:12.5px;color:#7a7566;margin-top:0;">0,5 ponto cada, limitado a 1 elogio por ano de efetivo serviço apurado acima.</p>
+      <div class="field-line">
+        <div class="desc">Quantidade de elogios individuais no período</div>
+        <div class="ctrl">
+          <input type="number" id="qtdElogios" min="0" step="1" value="0">
+          <span class="pts-badge" id="ptsElogios">0,0</span>
+        </div>
+      </div>
+      <div id="avisoElogios" style="font-size:11.5px;color:var(--brasa-dark);display:none;margin-top:6px;"></div>
+    </div>
+  </section>
+
+  <!-- MEDALHAS E CONDECORAÇÕES -->
+  <section class="card">
+    <div class="card-head"><span class="num">5</span><h2>Medalhas e condecorações</h2><span class="legal">Art. 20-A, V–IX</span></div>
+    <div class="card-body">
+      <div class="field-line">
+        <div class="desc">Medalha Tiradentes
+          <small>3,0 pontos cada</small></div>
+        <div class="ctrl"><input type="number" id="medTiradentes" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedTiradentes">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Medalha Dom Pedro II
+          <small>3,0 pontos cada</small></div>
+        <div class="ctrl"><input type="number" id="medDomPedro" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedDomPedro">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Comenda da Ordem do Mérito Anhanguera
+          <small>3,0 pontos cada</small></div>
+        <div class="ctrl"><input type="number" id="medAnhanguera" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedAnhanguera">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Medalha de Mérito Profissional
+          <small>2,0 pontos cada (possui 3 gradações: Ouro, Prata e Bronze)</small></div>
+        <div class="ctrl"><input type="number" id="medMeritoProf" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedMeritoProf">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Medalha de Mérito de Conhecimento
+          <small>2,0 pontos cada</small></div>
+        <div class="ctrl"><input type="number" id="medMeritoConhecimento" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedMeritoConhecimento">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Medalha de Tempo de Serviço
+          <small>1,0 ponto cada (possui 3 gradações: Ouro, Prata e Bronze)</small></div>
+        <div class="ctrl"><input type="number" id="medTempoServico" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedTempoServico">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Medalha da Ordem do Mérito da Segurança Pública (Mauro Borges)
+          <small>2,0 pontos cada</small></div>
+        <div class="ctrl"><input type="number" id="medMauroBorges" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedMauroBorges">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Medalha de Serviço Distinto (qualquer grau)
+          <small>1,0 ponto cada</small></div>
+        <div class="ctrl"><input type="number" id="medServicoDistinto" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedServicoDistinto">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Medalha Destaque Operacional (qualquer grau)
+          <small>1,0 ponto cada</small></div>
+        <div class="ctrl"><input type="number" id="medDestaqueOperacional" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedDestaqueOperacional">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Demais condecorações (própria Corporação, Medalha Guardião da Casa Militar, corporações coirmãs ou Forças Armadas)
+          <small>0,8 ponto cada</small></div>
+        <div class="ctrl"><input type="number" id="medDemais" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedDemais">0,0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAF -->
+  <section class="card">
+    <div class="card-head"><span class="num">6</span><h2>Teste de Aptidão Física — TAF</h2><span class="legal">Art. 20-A, XI</span></div>
+    <div class="card-body">
+      <div class="field-line">
+        <div class="desc">Conceito obtido no TAF do período</div>
+        <div class="ctrl">
+          <select id="tafConceito">
+            <option value="0">Não avaliado / Regular</option>
+            <option value="0.25">Bom (B) — 0,25 pt</option>
+            <option value="0.5">Muito Bom (MB) — 0,5 pt</option>
+            <option value="1">Excelente (EX) — 1,0 pt</option>
+          </select>
+          <span class="pts-badge" id="ptsTaf">0,0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUNIÇÕES -->
+  <section class="card">
+    <div class="card-head"><span class="num">7</span><h2>Punições disciplinares e condenações</h2><span class="legal">Art. 20-A, XII–XVI</span></div>
+    <div class="card-body">
+      <div class="field-line">
+        <div class="desc">Condenação por crime doloso <small>−3,0 pontos cada</small></div>
+        <div class="ctrl"><input type="number" id="penDoloso" min="0" step="1" value="0"><span class="pts-badge neg" id="ptsDoloso">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Condenação por crime culposo <small>−2,0 pontos cada</small></div>
+        <div class="ctrl"><input type="number" id="penCulposo" min="0" step="1" value="0"><span class="pts-badge neg" id="ptsCulposo">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Punição disciplinar de prisão <small>−1,4 ponto cada</small></div>
+        <div class="ctrl"><input type="number" id="penPrisao" min="0" step="1" value="0"><span class="pts-badge neg" id="ptsPrisao">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Punição disciplinar de detenção <small>−0,7 ponto cada</small></div>
+        <div class="ctrl"><input type="number" id="penDetencao" min="0" step="1" value="0"><span class="pts-badge neg" id="ptsDetencao">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Punição disciplinar de repreensão <small>−0,35 ponto cada</small></div>
+        <div class="ctrl"><input type="number" id="penRepreensao" min="0" step="1" value="0"><span class="pts-badge neg" id="ptsRepreensao">0,0</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOTAIS -->
+  <div id="totais">
+    <div class="totais-card">
+      <div class="bloco">
+        <div class="k">Subtotal 1 (positiva)</div>
+        <div class="v" id="subtotal1">0,00</div>
+      </div>
+      <div class="bloco">
+        <div class="k">Subtotal 2 (negativa)</div>
+        <div class="v" id="subtotal2">0,00</div>
+      </div>
+      <div class="bloco final">
+        <div class="k">Total (Subtotal 1 − Subtotal 2)</div>
+        <div class="v" id="totalFinal">0,00</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" onclick="window.print()">Imprimir / exportar PDF</button>
+      <button class="btn-ghost" onclick="limparTudo()">Limpar ficha</button>
+    </div>
+  </div>
+
+</main>
+
+<footer class="note">
+  Cálculo baseado na Lei Estadual (GO) nº 15.704, de 20/06/2006, art. 20-A e Anexo I, consolidada com as alterações das Leis nº 18.287/2013, 19.274/2016, 21.009/2021 e 21.157/2021. Ferramenta de apoio: a pontuação final está sujeita à conferência e homologação pela Comissão de Promoção de Praças (CPP).
+</footer>
+
+<script>
+let cursoCount = 0;
+
+function addCursoCarreira(){
+  cursoCount++;
+  const id = cursoCount;
+  const wrap = document.createElement('div');
+  wrap.className = 'item-line';
+  wrap.id = 'cursoLine' + id;
+  wrap.innerHTML = `
+    <div>
+      <label>Curso</label>
+      <select id="cursoTipo${id}" onchange="calcular()">
+        <option value="CFP">CFP — Curso de Formação de Praças</option>
+        <option value="EAC">EAC — Estágio de Adaptação de Cabos</option>
+        <option value="EAS">EAS — Estágio de Adaptação de Sargentos</option>
+        <option value="CAS">CAS — Curso de Aperfeiçoamento de Sargentos</option>
+      </select>
+    </div>
+    <div>
+      <label>Média final</label>
+      <input type="number" id="cursoMedia${id}" min="0" max="10" step="0.01" value="0" oninput="calcular()">
+    </div>
+    <div class="pts-badge" id="cursoPts${id}">0,0</div>
+    <div><button class="remove-btn" title="Remover" onclick="removerCurso(${id})">×</button></div>
+  `;
+  document.getElementById('cursosCarreiraLista').appendChild(wrap);
+  calcular();
+}
+
+function removerCurso(id){
+  const el = document.getElementById('cursoLine' + id);
+  if(el) el.remove();
+  calcular();
+}
+
+function fmt(n){
+  return n.toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function anosCompletos(dataIniStr, dataFimStr){
+  if(!dataIniStr || !dataFimStr) return 0;
+  const ini = new Date(dataIniStr + 'T00:00:00');
+  const fim = new Date(dataFimStr + 'T00:00:00');
+  if (isNaN(ini) || isNaN(fim) || fim <= ini) return 0;
+  let anos = fim.getFullYear() - ini.getFullYear();
+  const aniversarioEsteAno = new Date(fim.getFullYear(), ini.getMonth(), ini.getDate());
+  if (fim < aniversarioEsteAno) anos--;
+  return Math.max(0, anos);
+}
+
+function calcular(){
+  // Tempo de serviço
+  const dataInclusao = document.getElementById('dataInclusao').value;
+  const dataReferencia = document.getElementById('dataReferencia').value;
+  const anos = anosCompletos(dataInclusao, dataReferencia);
+  const ptsServico = anos * 0.2;
+  document.getElementById('anosServicoTexto').textContent = dataInclusao && dataReferencia
+    ? anos + (anos === 1 ? ' ano completo' : ' anos completos')
+    : '—';
+  document.getElementById('ptsServico').textContent = fmt(ptsServico);
+
+  // Cursos de carreira
+  let ptsCursosCarreira = 0;
+  for (let i = 1; i <= cursoCount; i++){
+    const mediaEl = document.getElementById('cursoMedia' + i);
+    if (!mediaEl) continue;
+    const media = parseFloat(mediaEl.value) || 0;
+    let pts = 0;
+    if (media >= 9) pts = 2.0;
+    else if (media >= 8) pts = 1.5;
+    document.getElementById('cursoPts' + i).textContent = fmt(pts);
+    ptsCursosCarreira += pts;
+  }
+
+  // Curso superior / pós
+  const ptsCursoSuperior = document.getElementById('cursoSuperior').value === '1' ? 3.0 : 0;
+  const ptsPosGraduacao = document.getElementById('posGraduacao').value === '1' ? 3.0 : 0;
+  document.getElementById('ptsCursoSuperior').textContent = fmt(ptsCursoSuperior);
+  document.getElementById('ptsPosGraduacao').textContent = fmt(ptsPosGraduacao);
+
+  // Cursos e estágios (horas), teto 3000h
+  let horas = parseFloat(document.getElementById('horasAtualizacao').value) || 0;
+  if (horas < 0) horas = 0;
+  const horasValidas = Math.min(horas, 3000);
+  const ptsAtualizacao = Math.floor(horasValidas / 60) * 0.2;
+  document.getElementById('ptsAtualizacao').textContent = fmt(ptsAtualizacao);
+
+  // Elogios (limitado a 1 por ano de serviço)
+  const qtdElogios = Math.max(0, parseInt(document.getElementById('qtdElogios').value) || 0);
+  const elogiosValidos = anos > 0 ? Math.min(qtdElogios, anos) : (dataInclusao && dataReferencia ? 0 : qtdElogios);
+  const ptsElogios = elogiosValidos * 0.5;
+  document.getElementById('ptsElogios').textContent = fmt(ptsElogios);
+  const avisoEl = document.getElementById('avisoElogios');
+  if (dataInclusao && dataReferencia && qtdElogios > anos){
+    avisoEl.style.display = 'block';
+    avisoEl.textContent = `Apenas ${anos} elogio(s) pontuado(s), respeitando o limite de 1 por ano de efetivo serviço (§1º).`;
+  } else {
+    avisoEl.style.display = 'none';
+  }
+
+  // Medalhas
+  const qtd = id => Math.max(0, parseInt(document.getElementById(id).value) || 0);
+  const ptsMedTiradentes = qtd('medTiradentes') * 3.0;
+  const ptsMedDomPedro = qtd('medDomPedro') * 3.0;
+  const ptsMedAnhanguera = qtd('medAnhanguera') * 3.0;
+  const ptsMedMeritoProf = qtd('medMeritoProf') * 2.0;
+  const ptsMedMeritoConhecimento = qtd('medMeritoConhecimento') * 2.0;
+  const ptsMedTempoServico = qtd('medTempoServico') * 1.0;
+  const ptsMedMauroBorges = qtd('medMauroBorges') * 2.0;
+  const ptsMedServicoDistinto = qtd('medServicoDistinto') * 1.0;
+  const ptsMedDestaqueOperacional = qtd('medDestaqueOperacional') * 1.0;
+  const ptsMedDemais = qtd('medDemais') * 0.8;
+  document.getElementById('ptsMedTiradentes').textContent = fmt(ptsMedTiradentes);
+  document.getElementById('ptsMedDomPedro').textContent = fmt(ptsMedDomPedro);
+  document.getElementById('ptsMedAnhanguera').textContent = fmt(ptsMedAnhanguera);
+  document.getElementById('ptsMedMeritoProf').textContent = fmt(ptsMedMeritoProf);
+  document.getElementById('ptsMedMeritoConhecimento').textContent = fmt(ptsMedMeritoConhecimento);
+  document.getElementById('ptsMedTempoServico').textContent = fmt(ptsMedTempoServico);
+  document.getElementById('ptsMedMauroBorges').textContent = fmt(ptsMedMauroBorges);
+  document.getElementById('ptsMedServicoDistinto').textContent = fmt(ptsMedServicoDistinto);
+  document.getElementById('ptsMedDestaqueOperacional').textContent = fmt(ptsMedDestaqueOperacional);
+  document.getElementById('ptsMedDemais').textContent = fmt(ptsMedDemais);
+
+  // TAF
+  const ptsTaf = parseFloat(document.getElementById('tafConceito').value) || 0;
+  document.getElementById('ptsTaf').textContent = fmt(ptsTaf);
+
+  // Punições
+  const ptsDoloso = qtd('penDoloso') * 3.0;
+  const ptsCulposo = qtd('penCulposo') * 2.0;
+  const ptsPrisao = qtd('penPrisao') * 1.4;
+  const ptsDetencao = qtd('penDetencao') * 0.7;
+  const ptsRepreensao = qtd('penRepreensao') * 0.35;
+  document.getElementById('ptsDoloso').textContent = fmt(ptsDoloso);
+  document.getElementById('ptsCulposo').textContent = fmt(ptsCulposo);
+  document.getElementById('ptsPrisao').textContent = fmt(ptsPrisao);
+  document.getElementById('ptsDetencao').textContent = fmt(ptsDetencao);
+  document.getElementById('ptsRepreensao').textContent = fmt(ptsRepreensao);
+
+  // Subtotais
+  const subtotal1 = ptsServico + ptsCursosCarreira + ptsCursoSuperior + ptsPosGraduacao +
+                     ptsAtualizacao + ptsElogios +
+                     ptsMedTiradentes + ptsMedDomPedro + ptsMedAnhanguera +
+                     ptsMedMeritoProf + ptsMedMeritoConhecimento +
+                     ptsMedTempoServico + ptsMedMauroBorges +
+                     ptsMedServicoDistinto + ptsMedDestaqueOperacional +
+                     ptsMedDemais + ptsTaf;
+  const subtotal2 = ptsDoloso + ptsCulposo + ptsPrisao + ptsDetencao + ptsRepreensao;
+  const total = subtotal1 - subtotal2;
+
+  document.getElementById('subtotal1').textContent = fmt(subtotal1);
+  document.getElementById('subtotal2').textContent = fmt(subtotal2);
+  document.getElementById('totalFinal').textContent = fmt(total);
+}
+
+function limparTudo(){
+  if(!confirm('Limpar todos os dados da ficha atual?')) return;
+  document.querySelectorAll('input[type=text], input[type=date]').forEach(i => i.value = '');
+  document.querySelectorAll('input[type=number]').forEach(i => i.value = 0);
+  document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+  document.getElementById('cursosCarreiraLista').innerHTML = '';
+  cursoCount = 0;
+  calcular();
+}
+
+// Listeners
+document.querySelectorAll('input, select').forEach(el => {
+  el.addEventListener('input', calcular);
+  el.addEventListener('change', calcular);
+});
+
+// Data de referência default = hoje
+document.getElementById('dataReferencia').value = new Date().toISOString().slice(0,10);
+
+// Início com um curso de carreira em branco
+addCursoCarreira();
+calcular();
+</script>
+
+</body>
+</html>
