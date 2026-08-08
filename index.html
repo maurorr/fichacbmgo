@@ -405,6 +405,21 @@
         <div class="ctrl"><input type="number" id="medDestaqueOperacional" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedDestaqueOperacional">0,0</span></div>
       </div>
       <div class="field-line">
+        <div class="desc">Medalha de Mérito Águia de Haia
+          <small>2,0 pontos cada (possui 3 gradações: Ouro, Prata e Bronze)</small></div>
+        <div class="ctrl"><input type="number" id="medAguiaHaia" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedAguiaHaia">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Medalha de Mérito Policial
+          <small>2,0 pontos cada</small></div>
+        <div class="ctrl"><input type="number" id="medMeritoPolicial" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedMeritoPolicial">0,0</span></div>
+      </div>
+      <div class="field-line">
+        <div class="desc">Medalha de Mérito Soldado do Fogo
+          <small>3,0 pontos cada</small></div>
+        <div class="ctrl"><input type="number" id="medSoldadoFogo" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedSoldadoFogo">0,0</span></div>
+      </div>
+      <div class="field-line">
         <div class="desc">Demais condecorações (própria Corporação, Medalha Guardião da Casa Militar, corporações coirmãs ou Forças Armadas)
           <small>0,8 ponto cada</small></div>
         <div class="ctrl"><input type="number" id="medDemais" min="0" step="1" value="0"><span class="pts-badge" id="ptsMedDemais">0,0</span></div>
@@ -598,6 +613,9 @@ function calcular(){
   const ptsMedMauroBorges = qtd('medMauroBorges') * 2.0;
   const ptsMedServicoDistinto = qtd('medServicoDistinto') * 1.0;
   const ptsMedDestaqueOperacional = qtd('medDestaqueOperacional') * 1.0;
+  const ptsMedAguiaHaia = qtd('medAguiaHaia') * 2.0;
+  const ptsMedMeritoPolicial = qtd('medMeritoPolicial') * 2.0;
+  const ptsMedSoldadoFogo = qtd('medSoldadoFogo') * 3.0;
   const ptsMedDemais = qtd('medDemais') * 0.8;
   document.getElementById('ptsMedTiradentes').textContent = fmt(ptsMedTiradentes);
   document.getElementById('ptsMedDomPedro').textContent = fmt(ptsMedDomPedro);
@@ -608,6 +626,9 @@ function calcular(){
   document.getElementById('ptsMedMauroBorges').textContent = fmt(ptsMedMauroBorges);
   document.getElementById('ptsMedServicoDistinto').textContent = fmt(ptsMedServicoDistinto);
   document.getElementById('ptsMedDestaqueOperacional').textContent = fmt(ptsMedDestaqueOperacional);
+  document.getElementById('ptsMedAguiaHaia').textContent = fmt(ptsMedAguiaHaia);
+  document.getElementById('ptsMedMeritoPolicial').textContent = fmt(ptsMedMeritoPolicial);
+  document.getElementById('ptsMedSoldadoFogo').textContent = fmt(ptsMedSoldadoFogo);
   document.getElementById('ptsMedDemais').textContent = fmt(ptsMedDemais);
 
   // TAF
@@ -633,6 +654,7 @@ function calcular(){
                      ptsMedMeritoProf + ptsMedMeritoConhecimento +
                      ptsMedTempoServico + ptsMedMauroBorges +
                      ptsMedServicoDistinto + ptsMedDestaqueOperacional +
+                     ptsMedAguiaHaia + ptsMedMeritoPolicial + ptsMedSoldadoFogo +
                      ptsMedDemais + ptsTaf;
   const subtotal2 = ptsDoloso + ptsCulposo + ptsPrisao + ptsDetencao + ptsRepreensao;
   const total = subtotal1 - subtotal2;
